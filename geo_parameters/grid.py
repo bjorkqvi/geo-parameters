@@ -29,6 +29,7 @@ class Lon(GridParameter):
     _long_name = "longitude"
     _standard_name = "longitude"
     _unit = "degrees_east"
+    _projection_type = 'lonlat'
 
 
 class Lat(GridParameter):
@@ -36,6 +37,7 @@ class Lat(GridParameter):
     _long_name = "latitude"
     _standard_name = "latitude"
     _unit = "degrees_north"
+    _projection_type = 'lonlat'
 
 
 class X(GridParameter):
@@ -44,7 +46,7 @@ class X(GridParameter):
     _standard_name = "distance_in_x_direction"
     _unit = 'm'
     _cf = False
-
+    _projection_type = 'xy'
 
 class Y(GridParameter):
     name = "y"
@@ -52,6 +54,7 @@ class Y(GridParameter):
     _standard_name = "distance_in_y_direction"
     _unit = 'm'
     _cf = False
+    _projection_type = 'xy'
 
 
 class Inds(GridParameter):

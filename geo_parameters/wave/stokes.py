@@ -5,13 +5,14 @@ class EastStokes(WaveParameter):
     _long_name = "east_stokes_component"
     _standard_name = "sea_surface_wave_stokes_drift_eastward_velocity"
     _unit = 'm/s'
-
+    _projection_type = 'lonlat'
 
 class NorthStokes(WaveParameter):
     name = "y_stokes"
     _long_name = "north_stokes_component"
     _standard_name = "sea_surface_wave_stokes_drift_northward_velocity"
     _unit = 'm/s'
+    _projection_type = 'lonlat'
 
 
 class XStokes(WaveParameter):
@@ -19,6 +20,7 @@ class XStokes(WaveParameter):
     _long_name = "x_stokes_component"
     _standard_name = "sea_surface_wave_stokes_drift_x_velocity"
     _unit = 'm/s'
+    _projection_type = 'xy'
 
 
 class YStokes(WaveParameter):
@@ -26,6 +28,7 @@ class YStokes(WaveParameter):
     _long_name = "y_stokes_component"
     _standard_name = "sea_surface_wave_stokes_drift_y_velocity"
     _unit = 'm/s'
+    _projection_type = 'xy'
 
 
 class Stokes(WaveParameter):
@@ -40,7 +43,7 @@ class StokesDir(WaveParameter):
     _long_name = "stokes_direction"
     _standard_name = "sea_surface_wave_stokes_drift_to_direction"
     _unit = 'deg'
-
+    _projection_type = 'lonlat'
 
 class StokesDirFrom(WaveParameter):
     name = "stokes_dir"
@@ -48,3 +51,4 @@ class StokesDirFrom(WaveParameter):
     _standard_name = "sea_surface_wave_stokes_drift_from_direction"
     _unit = 'deg'
     _cf = False
+    _projection_type = 'lonlat'

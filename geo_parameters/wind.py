@@ -36,6 +36,7 @@ class XWind(WindParameter):
         "grid_eastward_wind",
     ]
     _unit = 'm/s'
+    _projection_type = 'xy'
 
 
 class YWind(WindParameter):
@@ -46,6 +47,7 @@ class YWind(WindParameter):
         "grid_northward_wind",
     ]
     _unit = 'm/s'
+    _projection_type = 'xy'
 
 
 class EastWind(WindParameter):
@@ -53,6 +55,7 @@ class EastWind(WindParameter):
     _long_name = "east_wind_component"
     _standard_name = "eastward_wind"
     _unit = 'm/s'
+    _projection_type = 'lonlat'
 
 
 class NorthWind(WindParameter):
@@ -60,6 +63,7 @@ class NorthWind(WindParameter):
     _long_name = "north_wind_component"
     _standard_name = "northward_wind"
     _unit = 'm/s'
+    _projection_type = 'lonlat'
 
 class Wind(WindParameter):
     name = "ff"
@@ -73,13 +77,14 @@ class WindDir(WindParameter):
     _long_name = "wind_direction"
     _standard_name = "wind_from_direction"
     _unit = 'deg'
-
+    _projection_type = 'lonlat'
 
 class WindDirTo(WindParameter):
     name = "dd"
     _long_name = "wind_direction"
     _standard_name = "wind_to_direction"
     _unit = 'deg'
+    _projection_type = 'lonlat'
 
 
 class XGust(WindParameter):
@@ -87,6 +92,7 @@ class XGust(WindParameter):
     _long_name = "x_gust_component"
     _standard_name = "x_wind_gust"
     _unit = 'm/s'
+    _projection_type = 'xy'
 
 
 class YGust(WindParameter):
@@ -94,6 +100,7 @@ class YGust(WindParameter):
     _long_name = "y_gust_component"
     _standard_name = "y_wind_gust"
     _unit = 'm/s'
+    _projection_type = 'xy'
 
 
 class EastGust(WindParameter):
@@ -101,6 +108,7 @@ class EastGust(WindParameter):
     _long_name = "east_gust_component"
     _standard_name = "eastward_wind_gust"
     _unit = 'm/s'
+    _projection_type = 'lonlat'
     _cf = False
 
 
@@ -109,6 +117,7 @@ class NorthGust(WindParameter):
     _long_name = "north_gust_component"
     _standard_name = "northward_wind_gust"
     _unit = 'm/s'
+    _projection_type = 'lonlat'
     _cf = False
 
 
@@ -124,13 +133,14 @@ class GustDir(WindParameter):
     _long_name = "wind_gust_direction"
     _standard_name = "wind_gust_from_direction"
     _unit = 'deg'
-
+    _projection_type = 'lonlat'
 
 class GustDirTo(WindParameter):
     name = "gust_dir"
     _long_name = "wind_gust_direction"
     _standard_name = "wind_gust_to_direction"
     _unit = 'deg'
+    _projection_type = 'lonlat'
     _cf = False
 
 
@@ -140,7 +150,7 @@ class XFrictionVelocity(WindParameter):
     _standard_name = "x_friction_velocity_in_air"
     _unit = 'm/s'
     _cf = False
-
+    _projection_type = 'xy'
 
 class YFrictionVelocity(WindParameter):
     name = "y_fv"
@@ -148,12 +158,13 @@ class YFrictionVelocity(WindParameter):
     _standard_name = "y_friction_velocity_in_air"
     _unit = 'm/s'
     _cf = False
+    _projection_type = 'xy'
 
 class EastFrictionVelocity(WindParameter):
     name = "u_fv"
     _long_name = "east_friction_velocity"
     _standard_name = "eastward_friction_velocity_in_air"
-    _unit = 'm/s'
+    _projection_type = 'lonlat'
 
 
 class NorthFrictionVelocity(WindParameter):
@@ -161,6 +172,7 @@ class NorthFrictionVelocity(WindParameter):
     _long_name = "north_friction_velocity"
     _standard_name = "northward_friction_velocity_in_air"
     _unit = 'm/s'
+    _projection_type = 'lonlat'
 
 class FrictionVelocity(WindParameter):
     name = "fv"
@@ -175,7 +187,7 @@ class FrictionVelocityDir(WindParameter):
     _standard_name = "friction_velocity_in_air_from_direction"
     _unit = 'deg'
     _cf = False
-
+    _projection_type = 'lonlat'
 
 class FrictionVelocityDirTo(WindParameter):
     name = "fv_dir"
@@ -183,3 +195,4 @@ class FrictionVelocityDirTo(WindParameter):
     _standard_name = "friction_velocity_in_air_to_direction"
     _unit = 'deg'
     _cf = False
+    _projection_type = 'lonlat'

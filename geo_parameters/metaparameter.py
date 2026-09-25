@@ -8,6 +8,7 @@ from geo_parameters import compute_funcs
 
 class MetaParameter(ABC):
     _cf = True
+    _projection_type = None
 
     def __init__(self, name: str = ""):
         self.name = name or self.name
@@ -63,6 +64,10 @@ class MetaParameter(ABC):
     @classmethod
     def cf(cls) -> str:
         return cls._cf
+
+    @classmethod
+    def projection_type(cls) -> str:
+        return cls._projection_type
 
     @classmethod
     def meta_dict(cls, alias: bool = False) -> dict:

@@ -49,7 +49,7 @@ class XCurrent(OceanParameter):
         "x_sea_water_velocity",
     ]
     _unit = 'm/s'
-
+    _projection_type = 'xy'
 
 class YCurrent(OceanParameter):
     name = "y_current"
@@ -59,6 +59,7 @@ class YCurrent(OceanParameter):
         "y_sea_water_velocity",
     ]
     _unit = 'm/s'
+    _projection_type = 'xy'
 
 
 class EastCurrent(OceanParameter):
@@ -66,6 +67,7 @@ class EastCurrent(OceanParameter):
     _long_name = "east_current_component"
     _standard_name = "eastward_sea_water_velocity"
     _unit = 'm/s'
+    _projection_type = 'lonlat'
 
 
 class NorthCurrent(OceanParameter):
@@ -73,6 +75,7 @@ class NorthCurrent(OceanParameter):
     _long_name = "north_current_component"
     _standard_name = "northward_sea_water_velocity"
     _unit = 'm/s'
+    _projection_type = 'lonlat'
 
 
 class Current(OceanParameter):
@@ -91,7 +94,7 @@ class CurrentDir(OceanParameter):
         "direction_of_sea_water_velocity",
     ]
     _unit = 'deg'
-
+    _projection_type = 'lonlat'
 
 class CurrentDirFrom(OceanParameter):
     name = "current_dir"
@@ -101,6 +104,7 @@ class CurrentDirFrom(OceanParameter):
         "sea_water_from_direction",
     ]
     _unit = 'deg'
+    _projection_type = 'lonlat'
 
 
 class IceFraction(OceanParameter):
