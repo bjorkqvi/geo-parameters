@@ -26,24 +26,24 @@ class AtmosphereParameter(MetaParameter):
 
 class AirTemperature(AtmosphereParameter):
     name = "t"
-    _long_name = "air_temperature"
+    _long_name = "air temperature"
     _standard_name = "air_temperature"
     _unit = 'K'
 
 class RelativeHumidity(AtmosphereParameter):
     name = "r"
-    _long_name = "relative_humidity"
+    _long_name = "relative humidity"
     _standard_name = "relative_humidity"
     _unit = '%'
 
 class SpecificHumidity(AtmosphereParameter):
     name = "q"
-    _long_name = "specific_humidity"
+    _long_name = "specific humidity"
     _standard_name = "specific_humidity"
     _unit = '-'
 
 class MeanSeaLevelPressure(AtmosphereParameter):
     name = 'mslp'
-    _long_name = 'mean_sea_level_pressure'
+    _long_name = 'mean sea level pressure'
     _standard_name = ['air_pressure_at_mean_sea_level', 'air_pressure_at_sea_level']
     _unit = 'N/m**2'

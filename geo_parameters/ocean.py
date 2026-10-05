@@ -32,7 +32,7 @@ class WaterDepth(OceanParameter):
 
 class SeaLevel(OceanParameter):
     name = "eta"
-    _long_name = "sea_surface_height"
+    _long_name = "sea surface height"
     _standard_name = [
         "sea_surface_elevation",
         "sea_surface_elevation_anomaly",
@@ -43,7 +43,7 @@ class SeaLevel(OceanParameter):
 
 class XCurrent(OceanParameter):
     name = "x_current"
-    _long_name = "x_current_component"
+    _long_name = "current x-component"
     _standard_name = [
         "sea_water_x_velocity",
         "x_sea_water_velocity",
@@ -53,7 +53,7 @@ class XCurrent(OceanParameter):
 
 class YCurrent(OceanParameter):
     name = "y_current"
-    _long_name = "y_current_component"
+    _long_name = "current y-component"
     _standard_name = [
         "sea_water_y_velocity",
         "y_sea_water_velocity",
@@ -64,7 +64,7 @@ class YCurrent(OceanParameter):
 
 class EastCurrent(OceanParameter):
     name = "u_current"
-    _long_name = "east_current_component"
+    _long_name = "current east-component"
     _standard_name = "eastward_sea_water_velocity"
     _unit = 'm/s'
     _projection_type = 'lonlat'
@@ -72,7 +72,7 @@ class EastCurrent(OceanParameter):
 
 class NorthCurrent(OceanParameter):
     name = "v_current"
-    _long_name = "north_current_component"
+    _long_name = "current north-component"
     _standard_name = "northward_sea_water_velocity"
     _unit = 'm/s'
     _projection_type = 'lonlat'
@@ -80,14 +80,14 @@ class NorthCurrent(OceanParameter):
 
 class Current(OceanParameter):
     name = "current"
-    _long_name = "current_speed"
+    _long_name = "current speed"
     _standard_name = "sea_water_speed"
     _unit = 'm/s'
 
 
 class CurrentDir(OceanParameter):
     name = "current_dir"
-    _long_name = "current_direction"
+    _long_name = "current to-direction"
     _standard_name = [
         "sea_water_velocity_to_direction",
         "sea_water_to_direction",
@@ -98,7 +98,7 @@ class CurrentDir(OceanParameter):
 
 class CurrentDirFrom(OceanParameter):
     name = "current_dir"
-    _long_name = "current_direction"
+    _long_name = "current from-direction"
     _standard_name = [
         "sea_water_velocity_from_direction",
         "sea_water_from_direction",
@@ -109,33 +109,33 @@ class CurrentDirFrom(OceanParameter):
 
 class IceFraction(OceanParameter):
     name = "ice_fraction"
-    _long_name = "sea_ice_fraction"
+    _long_name = "sea ice fraction"
     _standard_name = "sea_ice_area_fraction"
     _unit = '%'
 
 
 class IceThickness(OceanParameter):
     name = "ice_thickness"
-    _long_name = "sea_ice_thickness"
+    _long_name = "sea ice thickness"
     _standard_name = "sea_ice_thickness"
     _unit = 'm'
 
 
 class SeaSurfaceTemperature(OceanParameter):
     name = 'sst'
-    _long_name = 'sea_surface_temperature'
+    _long_name = 'sea surface temperature'
     _standard_name = "sea_surface_temperature"
     _unit = 'K'
 
 class SeaSurfaceSalinity(OceanParameter):
     name = 'sss'
-    _long_name = 'sea_surface_salinity'
+    _long_name = 'sea surface salinity'
     _standard_name = "sea_surface_salinity"
     _unit = 'g/kg'
 
 class SeaSurfaceDensity(OceanParameter):
     name = 'ssd'
-    _long_name = 'sea_surface_density'
+    _long_name = 'sea surface density'
     _standard_name = "sea_surface_density"
     _unit = 'kg/m**3'
 

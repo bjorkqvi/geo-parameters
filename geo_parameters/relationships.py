@@ -10,7 +10,9 @@ PARAM_TYPES = [
     "y",
     "period",
     "frequency",
-    "angular_frequency"
+    "angular_frequency",
+    "east",
+    "north"
 ]
 
 RELATIONSHIPS = [
