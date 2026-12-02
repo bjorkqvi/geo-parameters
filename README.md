@@ -1,7 +1,9 @@
 # Geo-parameters
 [![Tests (python)](https://github.com/bjorkqvi/geo-parameters/actions/workflows/tests.yml/badge.svg)](https://github.com/bjorkqvi/geo-parameters/actions/workflows/tests.yml)
 
-Metadata of geophysical (especially wave) parameters. The main idea is to be able to use standard CF-names without having to remember or check the names.
+Metadata of geophysical (especially wave) parameters. The main idea is to represent each parameter by a python class, that rests on the CF standard names (where available). The relationship of the parameters are then known.
+
+These parameter classes form the basis for generating "aware" python classes for actual geophysical data using the geo-skeletons package: https://github.com/bjorkqvi/skeletons
 
 # Quick Installation
 
@@ -17,23 +19,86 @@ or
 $ conda install -c conda-forge geo-parameters
 ```
 
-## Names of parameters
-
+## Relationships between parameters
 The parameters are classes in sub-modules according to the physical property (wave, ocean, wind)
 
 ```python
 >>> import geo_parameters as gp
 ```
+The parameters have some about their relationships with other parameters (if any). These relationships can be e.g. that components make up a magnitude or direction, the direction is the same but opposite direction, or the parameter is the inverse of another (period vs. frequency).
 
-These classes have information about the parameter, such as CF standard name, units and directional convention. Units are tracked by using the ```pint``` package, and the directional type is parsed from the standard names.
+```python
+>>> gp.wind.XWind.standard_name()
+'x_wind'
+>>> gp.wind.XWind.i_am()
+'x'
+
+>>> gp.wind.XWind.my_twin()
+<class 'geo_parameters.wind.YWind'>
+
+>>> gp.wind.XWind.rot()
+<class 'geo_parameters.wind.EastWind'>
+
+>>> gp.wind.XWind.rot().my_twin()
+<class 'geo_parameters.wind.NorthWind'>
+
+>>> gp.wind.XWind.my_family()
+{'x': <class 'geo_parameters.wind.XWind'>, 'y': <class 'geo_parameters.wind.YWind'>, 'east': <class 'geo_parameters.wind.EastWind'>, 'north': <class 'geo_parameters.wind.NorthWind'>, 'magnitude': <class 'geo_parameters.wind.Wind'>, 'direction': <class 'geo_parameters.wind.WindDir'>, 'opposite_direction': <class 'geo_parameters.wind.WindDirTo'>}
+
+>>> gp.wind.XWind.my_family('magnitude')
+<class 'geo_parameters.wind.Wind'>
+```
+
+```python
+>>> gp.wave.Tp.standard_name()
+'sea_surface_wave_period_at_variance_spectral_density_maximum'
+>>> gp.wave.Tp.i_am()
+'period'
+
+>>> gp.wave.Tp.my_family()
+{'period': <class 'geo_parameters.wave.Tp'>, 'frequency': <class 'geo_parameters.wave.Fp'>,
+'angular_frequency': <class 'geo_parameters.wave.Wp'>}
+
+>>> assert gp.wave.Tp == gp.wave.Tp.my_family('period')
+>>> gp.wave.Tp.my_family('frequency')
+<class 'geo_parameters.wave.Fp'>
+```
+
+```python
+>>> gp.wave.StokesDir.standard_name()
+'sea_surface_wave_stokes_drift_to_direction'
+>>> gp.wave.StokesDir.i_am()
+'direction'
+
+>>> gp.wave.StokesDir.my_family('x')
+<class 'geo_parameters.wave.XStokes'>
+>>> gp.wave.StokesDir.my_family('opposite_direction')
+<class 'geo_parameters.wave.StokesDirFrom'>
+
+>>> gp.wave.StokesDir.my_family('x').standard_name()
+'sea_surface_wave_stokes_drift_x_velocity'
+>>> gp.wave.StokesDir.my_family('opposite_direction').standard_name()
+'sea_surface_wave_stokes_drift_from_direction'
+```
+
+```python
+>>> gp.wave.Hs.my_family()
+{}
+>>> gp.wave.Hs.i_am()
+None
+>>> gp.wave.Hs.my_family('period')
+None 
+```
+
+## Names of parameters
+
+The classes have information about the parameter, such as CF standard name, units and directional convention.
 
 ```python
 >>> gp.wave.Hs.standard_name()
 'sea_surface_wave_significant_height'
 
 >>> gp.wave.Hs.units()
-<Unit('meter')>
->>> str(gp.wave.Hs.units())
 'm'
 
 >>> gp.wave.Hs.dir_type()
@@ -140,73 +205,6 @@ In addition we can decode a geo-parameter or string to a string with the name an
 'hs', gp.wave.Hs()
 ```
 
-## Relationships between parameters
-
-The parameters also have some knowledge about their relationships with other parameters (if any). These relationships can be e.g. that components make up a magnitude or direction, the direction is the same but opposite direction, or the parameter is the inverse of another (period vs. frequency).
-
-```python
->>> gp.wind.XWind.standard_name()
-'x_wind'
->>> gp.wind.XWind.i_am()
-'x'
-
->>> gp.wind.XWind.my_twin()
-<class 'geo_parameters.wind.YWind'>
-
->>> gp.wind.XWind.rot()
-<class 'geo_parameters.wind.EastWind'>
-
->>> gp.wind.XWind.rot().my_twin()
-<class 'geo_parameters.wind.NorthWind'>
-
->>> gp.wind.XWind.my_family()
-{'x': <class 'geo_parameters.wind.XWind'>, 'y': <class 'geo_parameters.wind.YWind'>, 'east': <class 'geo_parameters.wind.EastWind'>, 'north': <class 'geo_parameters.wind.NorthWind'>, 'magnitude': <class 'geo_parameters.wind.Wind'>, 'direction': <class 'geo_parameters.wind.WindDir'>, 'opposite_direction': <class 'geo_parameters.wind.WindDirTo'>}
-
->>> gp.wind.XWind.my_family('magnitude')
-<class 'geo_parameters.wind.Wind'>
-```
-
-```python
->>> gp.wave.Tp.standard_name()
-'sea_surface_wave_period_at_variance_spectral_density_maximum'
->>> gp.wave.Tp.i_am()
-'period'
-
->>> gp.wave.Tp.my_family()
-{'period': <class 'geo_parameters.wave.Tp'>, 'frequency': <class 'geo_parameters.wave.Fp'>,
-'angular_frequency': <class 'geo_parameters.wave.Wp'>}
-
->>> assert gp.wave.Tp == gp.wave.Tp.my_family('period')
->>> gp.wave.Tp.my_family('frequency')
-<class 'geo_parameters.wave.Fp'>
-```
-
-```python
->>> gp.wave.StokesDir.standard_name()
-'sea_surface_wave_stokes_drift_to_direction'
->>> gp.wave.StokesDir.i_am()
-'direction'
-
->>> gp.wave.StokesDir.my_family('x')
-<class 'geo_parameters.wave.XStokes'>
->>> gp.wave.StokesDir.my_family('opposite_direction')
-<class 'geo_parameters.wave.StokesDirFrom'>
-
->>> gp.wave.StokesDir.my_family('x').standard_name()
-'sea_surface_wave_stokes_drift_x_velocity'
->>> gp.wave.StokesDir.my_family('opposite_direction').standard_name()
-'sea_surface_wave_stokes_drift_from_direction'
-```
-
-```python
->>> gp.wave.Hs.my_family()
-{}
->>> gp.wave.Hs.i_am()
-None
->>> gp.wave.Hs.my_family('period')
-None 
-```
-
 ## Finding parameters
 
 The right class can be found usin the standard name with the get function:
@@ -262,6 +260,13 @@ We can also used built-in methods to compare and find parameters, since '==' com
 
 ```python
 >>> gp.wave.Hs.is_same(gp.wave.Hs()) # class and instance match
+True
+```
+
+Alternatively check that the classes match:
+
+```python
+>>> gp.wave.Hs.cls == gp.wave.Hs().cls
 True
 ```
 
