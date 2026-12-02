@@ -1,5 +1,5 @@
 from geo_parameters.metaparameter import MetaParameter
-from typing import Optional, Union, Callable
+from typing import Optional, Union
 from .relationships import _get_family_dict, _verify_param_type
 
 class OceanParameter(MetaParameter):

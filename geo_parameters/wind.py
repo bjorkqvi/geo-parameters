@@ -1,7 +1,6 @@
 from geo_parameters.metaparameter import MetaParameter
 from typing import Optional, Union
 from .relationships import _get_family_dict, _verify_param_type
-from typing import Callable
 
 
 class WindParameter(MetaParameter):

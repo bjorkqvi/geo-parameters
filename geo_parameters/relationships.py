@@ -1,7 +1,5 @@
 """This module keeps track of the relationships between the parameters"""
 
-from typing import Union
-
 PARAM_TYPES = [
     "magnitude",
     "direction",

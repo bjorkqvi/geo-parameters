@@ -1,9 +1,8 @@
 from abc import ABC, abstractmethod
-import numpy as np
 from typing import Union
 
-from .relationships import RELATIONSHIPS
-from typing import Iterable, Callable, Optional
+#from .relationships import RELATIONSHIPS
+from typing import Iterable
 
 class ClassAccessor:
     def __get__(self, instance, owner):
@@ -51,7 +50,9 @@ class MetaParameter(ABC):
 
     @classmethod
     def standard_name(cls, strict: bool = False, alias: bool = False) -> str:
-        names = np.atleast_1d(cls._standard_name)
+        names = cls._standard_name
+        if not isinstance(names, list):
+            names = [names]
         if cls.cf() or not strict:
             if alias:
                 return str(names[-1])
