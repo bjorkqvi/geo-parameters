@@ -33,19 +33,19 @@ jobs:
           python -m pip install -e .
           pytest -vs --log-cli-level=debug
 
-      - name: Build wheels
-        if: matrix.python-version == '3.9' && matrix.os == 'ubuntu'
+      - name: Build distributions
+        if: matrix.python-version == '3.11' && matrix.os == 'ubuntu'
         run: |
           conda activate test
           mamba install -c conda-forge flit
           git status
-          flit build --format sdist
+          flit build
 
-      - name: Upload wheels
-        if: matrix.python-version == '3.9' && matrix.os == 'ubuntu'
+      - name: Upload distributions
+        if: matrix.python-version == '3.11' && matrix.os == 'ubuntu'
         uses: actions/upload-artifact@v4
         with:
-          name: wheels
+          name: dist
           path: dist
 
   release:
@@ -56,13 +56,13 @@ jobs:
     steps:
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.9' 
+          python-version: '3.11' 
       - uses: actions/download-artifact@v4.1.7
         with:
           name: wheels
       - uses: conda-incubator/setup-miniconda@v3
         with:
-          python-version: '3.9'
+          python-version: '3.11'
           miniforge-version: latest
           miniforge-variant: Miniforge3
       - name: Publish to PyPi
@@ -70,7 +70,6 @@ jobs:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
         run: |
-          pip install typing-extensions
           pip install --upgrade twine
-          twine upload --skip-existing *
+          twine upload --skip-existing dist/*
 
