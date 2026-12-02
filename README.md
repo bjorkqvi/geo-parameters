@@ -75,7 +75,7 @@ The instance still contains the standard name (and some long name that doesn't f
 'sea_surface_wave_significant_height'
 
 >>> hsig.long_name() 
-'significant_wave_height'
+'significant wave height'
 ```
 
 If the parameter has several standard names, you can use the alias-keyword
