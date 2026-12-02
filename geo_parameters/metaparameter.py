@@ -4,7 +4,6 @@ from typing import Union
 
 from .relationships import RELATIONSHIPS
 from typing import Iterable, Callable, Optional
-from geo_parameters import compute_funcs
 
 class ClassAccessor:
     def __get__(self, instance, owner):
@@ -248,21 +247,7 @@ class MetaParameter(ABC):
                 return "from"
         return None
 
-    @classmethod
-    def compute_from(cls, param: "MetaParameter", param2: Optional["MetaParameter"]=None) -> Callable:
-        """Finds a way to compute the parameter cls from parameter(s) param (and param2)
-        
-        param2 can be None."""
-        if param2 is None:
-            if is_same_class(cls, param):
-                return compute_funcs.id
-            return compute_funcs.get_compute_function_one_var(cls, param)
-
-
-        if is_same_class(param, param2):
-            return None
-        return compute_funcs.get_compute_function_two_vars(cls, param, param2)
-    
+   
 def is_same_class(param1, param2) -> bool:
     """Checks if parameters (possibly initiated instances) are the same parameter class
     

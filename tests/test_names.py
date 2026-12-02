@@ -3,7 +3,7 @@ import geo_parameters as gp
 
 def test_name_of_class():
     assert gp.wave.Hs.name == "hs"
-    assert gp.wave.Hs.long_name() == "significant_wave_height"
+    assert gp.wave.Hs.long_name() == "significant wave height"
     assert gp.wave.Hs.standard_name() == "sea_surface_wave_significant_height"
     assert (
         gp.wave.Hs.standard_name(alias=True)
@@ -31,7 +31,7 @@ def test_name_of_instance():
     assert gp.wave.Hs().name == "hs"
     assert gp.wave.Hs(name="hs").name == "hs"
     assert gp.wave.Hs("hs").name == "hs"
-    assert gp.wave.Hs().long_name() == "significant_wave_height"
+    assert gp.wave.Hs().long_name() == "significant wave height"
     assert gp.wave.Hs().standard_name() == "sea_surface_wave_significant_height"
     assert (
         gp.wave.Hs().standard_name(alias=True)

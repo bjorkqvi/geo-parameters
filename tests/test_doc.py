@@ -15,7 +15,7 @@ def test_names():
     assert hsig.name == "hsig"
 
     assert hsig.standard_name() == "sea_surface_wave_significant_height"
-    assert hsig.long_name() == "significant_wave_height"
+    assert hsig.long_name() == "significant wave height"
 
     assert (
         hsig.standard_name(alias=True) == "significant_height_of_wind_and_swell_waves"
