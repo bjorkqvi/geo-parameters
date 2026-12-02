@@ -96,7 +96,16 @@ If the parameter has only one standard name, alias does nothing:
 ```
 ## Decoding parameters
 
-If the code can receive either a geo-parameter or a string, there are some helpful functions to deal with this situation. First we can check if a geo-parameter (class or isntance) is provided
+If you e.g. want to use the parameters as keys in a dictionary, it might be useful to be able to get the class. This is possible without knowing if we have an instance or a class
+
+```python
+>>> gp.wave.Hs.cls
+<class 'geo_parameters.wave.height.Hs'>
+>>> gp.wave.Hs('hs').cls
+<class 'geo_parameters.wave.height.Hs'>
+```
+
+If the code can receive either a geo-parameter or a string, there are some also helpful functions to deal with this situation. First we can check if a geo-parameter (class or instance) is provided
 
 ```python
 >>> gp.is_gp(gp.wave.Hs)
@@ -141,10 +150,17 @@ The parameters also have some knowledge about their relationships with other par
 >>> gp.wind.XWind.i_am()
 'x'
 
+>>> gp.wind.XWind.my_twin()
+<class 'geo_parameters.wind.YWind'>
+
+>>> gp.wind.XWind.rot()
+<class 'geo_parameters.wind.EastWind'>
+
+>>> gp.wind.XWind.rot().my_twin()
+<class 'geo_parameters.wind.NorthWind'>
+
 >>> gp.wind.XWind.my_family()
-{'x': <class 'geo_parameters.wind.XWind'>, 'y': <class 'geo_parameters.wind.YWind'>,
-'magnitude': <class 'geo_parameters.wind.Wind'>, 'direction': <class 'geo_parameters.wind.WindDir'>,
-'opposite_direction': <class 'geo_parameters.wind.WindDirTo'>}
+{'x': <class 'geo_parameters.wind.XWind'>, 'y': <class 'geo_parameters.wind.YWind'>, 'east': <class 'geo_parameters.wind.EastWind'>, 'north': <class 'geo_parameters.wind.NorthWind'>, 'magnitude': <class 'geo_parameters.wind.Wind'>, 'direction': <class 'geo_parameters.wind.WindDir'>, 'opposite_direction': <class 'geo_parameters.wind.WindDirTo'>}
 
 >>> gp.wind.XWind.my_family('magnitude')
 <class 'geo_parameters.wind.Wind'>
