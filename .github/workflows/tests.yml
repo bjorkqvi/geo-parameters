@@ -62,16 +62,11 @@ jobs:
         with:
           name: dist
           path: dist
-      - uses: conda-incubator/setup-miniconda@v4
-        with:
-          python-version: '3.11'
-          miniforge-version: latest
-          miniforge-variant: Miniforge3
-      - name: Publish to PyPi
+      - name: Publish to PyPI
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
         run: |
-          pip install --upgrade twine
+          python -m pip install --upgrade pip twine
           twine upload --skip-existing dist/*
 
