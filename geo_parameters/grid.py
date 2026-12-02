@@ -29,6 +29,7 @@ class Lon(GridParameter):
     _long_name = "longitude"
     _standard_name = "longitude"
     _unit = "degrees_east"
+    _projection_type = 'lonlat'
 
 
 class Lat(GridParameter):
@@ -36,27 +37,40 @@ class Lat(GridParameter):
     _long_name = "latitude"
     _standard_name = "latitude"
     _unit = "degrees_north"
+    _projection_type = 'lonlat'
 
 
 class X(GridParameter):
     name = "x"
-    _long_name = "x_distance"
-    _standard_name = "distance_in_x_direction"
+    _long_name = "easting"
+    _standard_name = "projection_x_coordinate"
     _unit = 'm'
-    _cf = False
-
+    _projection_type = 'xy'
 
 class Y(GridParameter):
     name = "y"
-    _long_name = "y_distance"
-    _standard_name = "distance_in_y_direction"
+    _long_name = "northing"
+    _standard_name = "projection_y_coordinate"
     _unit = 'm'
-    _cf = False
+    _projection_type = 'xy'
 
+class RLon(GridParameter):
+    name = "x"
+    _long_name = "rotated longitude"
+    _standard_name = "grid_longitude"
+    _unit = 'degrees'
+    _projection_type = 'xy'
+
+class RLat(GridParameter):
+    name = "y"
+    _long_name = "rotated latitude"
+    _standard_name = "grid_latitude"
+    _unit = 'degrees'
+    _projection_type = 'xy'
 
 class Inds(GridParameter):
     name = "inds"
-    _long_name = "index_of_points"
+    _long_name = "index of points"
     _standard_name = "index_of_geophysical_points"
-    _unit = "-"
+    _unit = "1"
     _cf = False

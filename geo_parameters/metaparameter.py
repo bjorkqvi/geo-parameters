@@ -3,11 +3,25 @@ import numpy as np
 from typing import Union
 
 from .relationships import RELATIONSHIPS
-from typing import Iterable
+from typing import Iterable, Callable, Optional
+
+class ClassAccessor:
+    def __get__(self, instance, owner):
+        # owner is always the class (e.g. Test)
+        if instance is None:
+            # Accessed on the class: Test.cls
+            return owner
+        else:
+            # Accessed on an instance: Test().cls
+            # Return the instance's actual class (handles subclasses too)
+            return instance.__class__
 
 
 class MetaParameter(ABC):
     _cf = True
+    _projection_type = None
+    cls = ClassAccessor()
+
 
     def __init__(self, name: str = ""):
         self.name = name or self.name
@@ -65,6 +79,10 @@ class MetaParameter(ABC):
         return cls._cf
 
     @classmethod
+    def projection_type(cls) -> str:
+        return cls._projection_type
+
+    @classmethod
     def meta_dict(cls, alias: bool = False) -> dict:
         return {
             "short_name": cls.name,
@@ -120,6 +138,39 @@ class MetaParameter(ABC):
             if cls.is_same(value):
                 return key
         return None
+
+    @classmethod
+    def my_twin(cls):
+        if cls.i_am() == 'x':
+            return cls.my_family().get('y')
+        elif cls.i_am() == 'y':
+            return cls.my_family().get('x')
+        elif cls.i_am() == 'east':
+            return cls.my_family().get('north')
+        elif cls.i_am() == 'north':
+            return cls.my_family().get('east')
+        return None
+
+    @classmethod
+    def rot(cls):
+        if cls.i_am() == 'x':
+            return cls.my_family().get('east')
+        elif cls.i_am() == 'y':
+            return cls.my_family().get('north')
+        elif cls.i_am() == 'east':
+            return cls.my_family().get('x')
+        elif cls.i_am() == 'north':
+            return cls.my_family().get('y')
+        return None
+
+    @classmethod
+    def opposite_direction(cls):
+        if cls.i_am() == 'direction':
+            return cls.my_family().get('opposite_direction')
+        elif cls.i_am() == 'opposite_direction':
+            return cls.my_family().get('direction')
+        return None
+
 
     @classmethod
     def is_same(cls, gp) -> bool:
@@ -195,3 +246,57 @@ class MetaParameter(ABC):
             if "from_direction" in std_name:
                 return "from"
         return None
+
+   
+def is_same_class(param1, param2) -> bool:
+    """Checks if parameters (possibly initiated instances) are the same parameter class
+    
+    gp.is_same_class(gp.wave.Hs, gp.wave.Hs) -> True
+    gp.is_same_class(gp.wave.Hs, gp.wave.Hs('swh')) -> True
+    gp.is_same_class(gp.wave.Hs, gp.wave.Tp) -> False"""
+    __, p1 = decode(param1, init=True)
+    __, p2 = decode(param2, init=True)
+
+    return p1.__class__.mro()[0].__name__ == p2.__class__.mro()[0].__name__
+
+
+def decode(parameter, init: bool = False) -> tuple[str, MetaParameter]:
+    """Returns the name of the geo-parameter and the geo-parameter.
+    If a string is given, the string and None is returned, otherwise an error is thrown.
+
+    Examples:
+    >> gp.decode(gp.wave.Hs('hsig)) -> ('hsig', gp.wave.Hs('hsig'))
+    >> gp.decode('hsig') -> ('hsig', None)
+    >> gp.decode(gp.wave.Hs) -> ('hs', gp.wave.Hs)
+    >> gp.decode(gp.wave.Hs, init=True) -> ('hs', gp.wave.Hs())
+    >> gp.decode(<xr.DataArray>) -> *** TypeError: Can only decode types 'MetaParameter' and 'str', not 'DataArray'
+    """
+
+    if is_gp(parameter):
+        if init and is_gp_class(parameter):
+            parameter = parameter()
+        return parameter.name, parameter
+    elif isinstance(parameter, str):
+        return parameter, None
+    else:
+        raise TypeError(
+            f"Can only decode types 'MetaParameter' and 'str', not '{type(parameter).__name__}'"
+        )
+
+
+def is_gp(parameter) -> bool:
+    """Checks if the given objects is an instance or class of a geo-parameter"""
+    return is_gp_instance(parameter) or is_gp_class(parameter)
+
+
+def is_gp_instance(parameter) -> bool:
+    """Checks if the given object is an instance of a geo-parameter"""
+    return isinstance(parameter, MetaParameter)
+
+
+def is_gp_class(parameter) -> bool:
+    """Checks if the given object is a geo-parameter class (i.e. a subclass of MetaParameter"""
+    try:
+        return issubclass(parameter, MetaParameter)
+    except TypeError:
+        return False
