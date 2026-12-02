@@ -6,9 +6,23 @@ from .relationships import RELATIONSHIPS
 from typing import Iterable, Callable, Optional
 from geo_parameters import compute_funcs
 
+class ClassAccessor:
+    def __get__(self, instance, owner):
+        # owner is always the class (e.g. Test)
+        if instance is None:
+            # Accessed on the class: Test.cls
+            return owner
+        else:
+            # Accessed on an instance: Test().cls
+            # Return the instance's actual class (handles subclasses too)
+            return instance.__class__
+
+
 class MetaParameter(ABC):
     _cf = True
     _projection_type = None
+    cls = ClassAccessor()
+
 
     def __init__(self, name: str = ""):
         self.name = name or self.name
@@ -127,6 +141,39 @@ class MetaParameter(ABC):
         return None
 
     @classmethod
+    def my_twin(cls):
+        if cls.i_am() == 'x':
+            return cls.my_family().get('y')
+        elif cls.i_am() == 'y':
+            return cls.my_family().get('x')
+        elif cls.i_am() == 'east':
+            return cls.my_family().get('north')
+        elif cls.i_am() == 'north':
+            return cls.my_family().get('east')
+        return None
+
+    @classmethod
+    def rot(cls):
+        if cls.i_am() == 'x':
+            return cls.my_family().get('east')
+        elif cls.i_am() == 'y':
+            return cls.my_family().get('north')
+        elif cls.i_am() == 'east':
+            return cls.my_family().get('x')
+        elif cls.i_am() == 'north':
+            return cls.my_family().get('y')
+        return None
+
+    @classmethod
+    def opposite_direction(cls):
+        if cls.i_am() == 'direction':
+            return cls.my_family().get('opposite_direction')
+        elif cls.i_am() == 'opposite_direction':
+            return cls.my_family().get('direction')
+        return None
+
+
+    @classmethod
     def is_same(cls, gp) -> bool:
         """Compares name of parameter and standard_name and returns true if they match
 
@@ -215,9 +262,6 @@ class MetaParameter(ABC):
         if is_same_class(param, param2):
             return None
         return compute_funcs.get_compute_function_two_vars(cls, param, param2)
-
-
-
     
 def is_same_class(param1, param2) -> bool:
     """Checks if parameters (possibly initiated instances) are the same parameter class
