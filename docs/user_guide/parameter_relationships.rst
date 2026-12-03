@@ -12,19 +12,28 @@ Parameters can have various relationships with other parameters:
 - **Components**: Parameters that make up a magnitude (e.g., x and y wind components make up total wind)
 - **Magnitude**: The combined quantity from components
 - **Direction**: The directional component associated with a vector
-- **Opposite Direction**: The opposite directional convention (from vs. to)
+- **Opposite Direction**: The opposite directional convention
 - **Period vs. Frequency**: Inverse relationships between time and frequency domains
 - **Angular Frequency**: Alternative frequency representation
 - **Twin**: The perpendicular component (e.g., x component has y twin)
 - **Rotation**: Related parameter with different coordinate system (e.g., x/y to east/north)
 
-**Important Distinctions:**
+**Example using wind direction:**
 
-a) **Coordinate Systems**: The 'x' and 'y' components are given in relation to the **grid coordinate reference system** (CRS), which defines how the data is structured in space. In contrast, the 'north' and 'east' components are given in reference to **true north** and **east** (geographic directions independent of grid orientation).
+.. code-block:: python
+   
+   print(gp.wind.Wind.my_family())
+   # {
+   # 'x': <class 'geo_parameters.wind.XWind'>, 
+   # 'y': <class 'geo_parameters.wind.YWind'>, 
+   # 'east': <class 'geo_parameters.wind.EastWind'>, 
+   # 'north': <class 'geo_parameters.wind.NorthWind'>, 
+   # 'magnitude': <class 'geo_parameters.wind.Wind'>, 
+   # 'direction': <class 'geo_parameters.wind.WindDir'>, 
+   # 'opposite_direction': <class 'geo_parameters.wind.WindDirTo'>
+   # }
 
-b) **Directional Conventions**: 'direction' and 'opposite_direction' represent different conventions for which way a quantity points. For **wind**, the 'direction' represents the direction the wind is **coming from** (meteorological convention), while 'opposite_direction' points to where the wind is **going to**. For **ocean currents**, this is reversed: the 'direction' represents where the current is **going to**, while 'opposite_direction' points to where it's **coming from**. This reflects common domain conventions.
-
-c) **Example - Wind Parameters**:
+Here 'x' and 'y' are the component with respect to a grid (with a given coordinate reference system), 'east' and 'north' are the components with respect to true north. 'direction' is the direction using the most common convention ('from' in the case of wind, and 'to' in the case of current, for exampel), and 'opposite_direction' is the 180 deg flipped version.
 
 .. code-block:: python
 
