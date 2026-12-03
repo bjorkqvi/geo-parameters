@@ -93,8 +93,9 @@ def _verify_param_type(param_type: str) -> None:
 
 def _get_family_dict(cls) -> dict:
     """Gets a family dictionary of parameters as strings"""
+    cls_name = cls.__name__ if isinstance(cls, type) else type(cls).__name__
     for rel_dict in RELATIONSHIPS:
-        if type(cls()).__name__ in rel_dict.values():
+        if cls_name in rel_dict.values():
             return rel_dict
 
     return {}
