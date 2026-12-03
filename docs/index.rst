@@ -6,6 +6,8 @@ Geo-parameters
 
 Geo-parameters is a Python package that provides a unified interface for working with geophysical parameters. Each parameter is represented as a class that follows the CF (Climate and Forecast) standard names, making it easy to understand relationships between parameters and work with geophysical data consistently.
 
+It's designed to be used as a core component of the `geo-skeletons <https://github.com/bjorkqvi/geo-skeletons>`_ package, which provides a framework for handling geophysical data with CF (Climate and Forecast) conventions.
+
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
@@ -34,8 +36,21 @@ Then use it in your code:
    print(param.standard_name())  # 'sea_surface_wave_significant_height'
 
    # Find related parameters
+   param = gp.wind.Wind
    family = param.my_family()
-   print(family)  # View all related parameters
+   print(family)  # {'x': <class 'geo_parameters.wind.XWind'>, 
+                     'y': <class 'geo_parameters.wind.YWind'>, 
+                     'east': <class 'geo_parameters.wind.EastWind'>, 
+                     'north': <class 'geo_parameters.wind.NorthWind'>, 
+                     'magnitude': <class 'geo_parameters.wind.Wind'>, 
+                     'direction': <class 'geo_parameters.wind.WindDir'>, 
+                     'opposite_direction': <class 'geo_parameters.wind.WindDirTo'>}
+
+   print(param.my_family('x')) # <class 'geo_parameters.wind.XWind'>
+   print(param.my_family('x').my_twin()) # <class 'geo_parameters.wind.YWind'>
+   print(param.my_family('x').my_twin().rot()) # <class 'geo_parameters.wind.NorthWind'>
+
+
 
 **Key Features**
 
