@@ -20,8 +20,11 @@ class AtmosphereParameter(MetaParameter):
                 # E.g. eval("XWind"), which can't be done outside of this module
                 return_dict[key] = eval(value)
             return return_dict
-        else:  # Retrun class for requested parameter type
-            return eval(family_dict.get(param_type, "None"))
+        else:  # Return class for requested parameter type
+            param_name = family_dict.get(param_type)
+            if param_name is None:
+                return None
+            return eval(param_name)
 
 
 class AirTemperature(AtmosphereParameter):
