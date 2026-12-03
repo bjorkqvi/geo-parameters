@@ -162,3 +162,7 @@ cython_debug/
 .vscode/settings.json
 
 notes.txt
+
+# VSCode
+.vscode/
+
