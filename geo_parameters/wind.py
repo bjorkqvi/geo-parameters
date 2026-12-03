@@ -109,7 +109,7 @@ class WindDir(WindParameter):
     
     Represents the direction from which wind blows (meteorological convention).
     """
-    name = "dd_from"
+    name = "dd"
     _long_name = "wind from-direction"
     _standard_name = "wind_from_direction"
     _unit = 'deg'
@@ -120,7 +120,7 @@ class WindDirTo(WindParameter):
     
     Represents the direction toward which wind blows (oceanographic convention).
     """
-    name = "dd_to"
+    name = "dd"
     _long_name = "wind to-direction"
     _standard_name = "wind_to_direction"
     _unit = 'deg'
