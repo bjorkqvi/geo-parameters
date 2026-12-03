@@ -33,19 +33,12 @@ def list_of_parameters() -> list:
     return parameter_list
 
 
-def dict_of_parameters(short: bool = False, alias: bool = False) -> dict:
+def dict_of_parameters(alias: bool = False) -> dict:
     """Get a dict of all available geo-parameters.
 
-    Key is either standard_name (default), alias (alias=True) or non standard short name (short=True)
+    Key is either standard_name (default) or alias (alias=True).
     """
-    if short:
-        return {c.name: c for c in list_of_parameters()}
     return {c.standard_name(alias=alias): c for c in list_of_parameters()}
-
-
-def shortget(key: str):
-    """Find a geo-parameter based on a short string. Warning, these short strings follow no standard convention."""
-    return dict_of_parameters(short=True).get(key)
 
 
 def get(key: str):
