@@ -5,6 +5,7 @@ from .parameter_funcs import (
     dict_of_parameters,
     get,
     list_of_parameters,
+    shortget,
 )
 
 __all__ = [
@@ -20,6 +21,7 @@ __all__ = [
     "is_same_class",
     "list_of_parameters",
     "ocean",
+    "shortget",
     "wave",
     "wind",
 ]

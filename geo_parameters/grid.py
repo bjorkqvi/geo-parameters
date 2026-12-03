@@ -1,6 +1,9 @@
-from geo_parameters.metaparameter import MetaParameter
+from __future__ import annotations
+
 from typing import Optional, Union
-from .relationships import _get_family_dict, _verify_param_type
+
+from geo_parameters.metaparameter import MetaParameter
+from geo_parameters.relationships import _get_family_dict, _verify_param_type
 
 
 class GridParameter(MetaParameter):
@@ -8,8 +11,18 @@ class GridParameter(MetaParameter):
     def my_family(
         cls, param_type: Optional[str] = None
     ) -> Union[dict[str, type["GridParameter"]], type["GridParameter"], None]:
-        """Returns the dictonary containing the parameters where cls is in.
-        Use .my_family('direction') to get the parameter isntead of a dict"""
+        """Returns the dictionary containing the parameters where cls is in.
+        
+        Use .my_family('direction') to get the parameter instead of a dict.
+        
+        Args:
+            param_type: The type of parameter to retrieve (e.g., 'x', 'y', 'magnitude').
+                       If None, returns the entire family dictionary.
+            
+        Returns:
+            If param_type is None: Dictionary mapping parameter roles to parameter classes.
+            If param_type is specified: The parameter class for that role, or None if not found.
+        """
 
         _verify_param_type(param_type)
         family_dict = _get_family_dict(cls)
@@ -28,6 +41,10 @@ class GridParameter(MetaParameter):
 
 
 class Lon(GridParameter):
+    """Longitude parameter.
+    
+    Represents geographic longitude coordinate.
+    """
     name = "lon"
     _long_name = "longitude"
     _standard_name = "longitude"
@@ -36,6 +53,10 @@ class Lon(GridParameter):
 
 
 class Lat(GridParameter):
+    """Latitude parameter.
+    
+    Represents geographic latitude coordinate.
+    """
     name = "lat"
     _long_name = "latitude"
     _standard_name = "latitude"
@@ -44,6 +65,10 @@ class Lat(GridParameter):
 
 
 class X(GridParameter):
+    """X coordinate parameter.
+    
+    Represents the x-coordinate in grid/projected coordinates.
+    """
     name = "x"
     _long_name = "easting"
     _standard_name = "projection_x_coordinate"
@@ -51,6 +76,10 @@ class X(GridParameter):
     _projection_type = 'xy'
 
 class Y(GridParameter):
+    """Y coordinate parameter.
+    
+    Represents the y-coordinate in grid/projected coordinates.
+    """
     name = "y"
     _long_name = "northing"
     _standard_name = "projection_y_coordinate"
@@ -58,6 +87,10 @@ class Y(GridParameter):
     _projection_type = 'xy'
 
 class RLon(GridParameter):
+    """Rotated longitude parameter.
+    
+    Represents longitude in rotated coordinate system.
+    """
     name = "x"
     _long_name = "rotated longitude"
     _standard_name = "grid_longitude"
@@ -65,6 +98,10 @@ class RLon(GridParameter):
     _projection_type = 'xy'
 
 class RLat(GridParameter):
+    """Rotated latitude parameter.
+    
+    Represents latitude in rotated coordinate system.
+    """
     name = "y"
     _long_name = "rotated latitude"
     _standard_name = "grid_latitude"
@@ -72,6 +109,10 @@ class RLat(GridParameter):
     _projection_type = 'xy'
 
 class Inds(GridParameter):
+    """Index of points parameter.
+    
+    Represents an index identifying specific geophysical points.
+    """
     name = "inds"
     _long_name = "index of points"
     _standard_name = "index_of_geophysical_points"

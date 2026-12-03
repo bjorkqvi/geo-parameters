@@ -11,8 +11,9 @@ def test_bug1_atm_grid_in_discovery():
     # Check that we have parameters from all expected modules
     module_names = set()
     for param in param_list:
-        # Get the module name from the parameter's class module
-        module = param.__class__.__module__
+        # Get the module name from the parameter's class __module__ attribute
+        # (not __class__.__module__ which returns the metaclass module 'abc')
+        module = param.__module__
         if 'atm' in module:
             module_names.add('atm')
         elif 'grid' in module:
@@ -83,7 +84,7 @@ def test_bug4_cf_method_unique():
     assert isinstance(result, bool)
     
     # Verify the method exists and returns consistent results
-    for param_class in [gp.wind.XWind, gp.wave.Hs, gp.ocean.SurfaceElevation]:
+    for param_class in [gp.wind.XWind, gp.wave.Hs, gp.ocean.SeaLevel]:
         result = param_class.cf()
         assert isinstance(result, bool), f"cf() should return bool for {param_class.__name__}"
 
@@ -95,9 +96,9 @@ def test_bug5_abstract_method_implementation():
         gp.wave.Hs,
         gp.wind.XWind,
         gp.wind.Wind,
-        gp.ocean.SurfaceElevation,
-        gp.atm.Temperature,
-        gp.grid.Latitude,
+        gp.ocean.SeaLevel,
+        gp.atm.AirTemperature,
+        gp.grid.Lat,
     ]
     
     for param_class in test_classes:
