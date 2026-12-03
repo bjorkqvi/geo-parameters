@@ -1,24 +1,30 @@
-from . import wave, ocean, wind
+from __future__ import annotations
+
 import inspect
-from .metaparameter import MetaParameter
-from .wind import WindParameter
-from .wave import WaveParameter
-from .ocean import OceanParameter
+
+from . import atm, grid, ocean, wave, wind
+from .atm import AtmosphereParameter
 from .grid import GridParameter
+from .metaparameter import MetaParameter
+from .ocean import OceanParameter
+from .wave import WaveParameter
+from .wind import WindParameter
+
 
 BaseParameters = [
     MetaParameter,
-    WindParameter,
-    WaveParameter,
-    OceanParameter,
+    AtmosphereParameter,
     GridParameter,
+    OceanParameter,
+    WaveParameter,
+    WindParameter,
 ]
 
 
 def list_of_parameters() -> list:
     """Get a list of all available geo-parameters"""
     parameter_list = []
-    modules_to_inspect = [wave, ocean, wind]
+    modules_to_inspect = [atm, grid, ocean, wave, wind]
     for module in modules_to_inspect:
         for __, obj in inspect.getmembers(module):
             if inspect.isclass(obj):
@@ -28,7 +34,7 @@ def list_of_parameters() -> list:
 
 
 def dict_of_parameters(short: bool = False, alias: bool = False) -> dict:
-    """Get a dict of all availabel geo-parameters.
+    """Get a dict of all available geo-parameters.
 
     Key is either standard_name (default), alias (alias=True) or non standard short name (short=True)
     """
