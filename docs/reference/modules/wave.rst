@@ -1576,6 +1576,146 @@ Wp
 - :ref:`Tp` (period)
 - :ref:`Fp` (frequency)
 
+.. _WpSea:
+
+WpSea
+~~~~~
+
+**Standard Name:** ``sea_surface_wind_wave_angular_frequency_at_variance_spectral_density_maximum``
+
+**Long Name:** ``peak angular wave frequency of wind sea``
+
+**Default Short Name:** ``wp_sea``
+
+**Units:** rad/s
+
+**Role in Family:** angular_frequency
+
+**Family Members:**
+
+- :ref:`TpSea` (period)
+- :ref:`FpSea` (frequency)
+
+.. _WpSwell:
+
+WpSwell
+~~~~~~~
+
+**Standard Name:** ``sea_surface_swell_wave_angular_frequency_at_variance_spectral_density_maximum``
+
+**Long Name:** ``peak angular wave frequency of swell``
+
+**Default Short Name:** ``wp_swell``
+
+**Units:** rad/s
+
+**Role in Family:** angular_frequency
+
+**Family Members:**
+
+- :ref:`TpSwell` (period)
+- :ref:`FpSwell` (frequency)
+
+.. _WpSwell1:
+
+WpSwell1
+~~~~~~~~
+
+**Standard Name:** ``sea_surface_primary_swell_wave_angular_frequency_at_variance_spectral_density_maximum``
+
+**Long Name:** ``peak angular wave frequency of primary swell``
+
+**Default Short Name:** ``wp_swell1``
+
+**Units:** rad/s
+
+**Role in Family:** angular_frequency
+
+**Family Members:**
+
+- :ref:`TpSwell1` (period)
+- :ref:`FpSwell1` (frequency)
+
+.. _WpSwell2:
+
+WpSwell2
+~~~~~~~~
+
+**Standard Name:** ``sea_surface_secondary_swell_wave_angular_frequency_at_variance_spectral_density_maximum``
+
+**Long Name:** ``peak angular wave frequency of secondary swell``
+
+**Default Short Name:** ``wp_swell2``
+
+**Units:** rad/s
+
+**Role in Family:** angular_frequency
+
+**Family Members:**
+
+- :ref:`TpSwell2` (period)
+- :ref:`FpSwell2` (frequency)
+
+.. _WpSwell3:
+
+WpSwell3
+~~~~~~~~
+
+**Standard Name:** ``sea_surface_tertiary_swell_wave_angular_frequency_at_variance_spectral_density_maximum``
+
+**Long Name:** ``peak angular wave frequency of tertiary swell``
+
+**Default Short Name:** ``wp_swell3``
+
+**Units:** rad/s
+
+**Role in Family:** angular_frequency
+
+**Family Members:**
+
+- :ref:`TpSwell3` (period)
+- :ref:`FpSwell3` (frequency)
+
+.. _WmSwell:
+
+WmSwell
+~~~~~~~
+
+**Standard Name:** ``sea_surface_swell_wave_mean_angular_frequency``
+
+**Long Name:** ``mean angular wave frequency of swell``
+
+**Default Short Name:** ``wm_swell``
+
+**Units:** rad/s
+
+**Role in Family:** angular_frequency
+
+**Family Members:**
+
+- :ref:`Tm01Swell` (period)
+- :ref:`FmSwell` (frequency)
+
+.. _WmSea:
+
+WmSea
+~~~~~
+
+**Standard Name:** ``sea_surface_wind_wave_mean_angular_frequency``
+
+**Long Name:** ``mean angular wave frequency of wind sea``
+
+**Default Short Name:** ``wm_sea``
+
+**Units:** rad/s
+
+**Role in Family:** angular_frequency
+
+**Family Members:**
+
+- :ref:`Tm01Sea` (period)
+- :ref:`FmSea` (frequency)
+
 .. _XStokes:
 
 XStokes

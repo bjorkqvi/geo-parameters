@@ -8,9 +8,8 @@ These parameter classes form the basis for generating "aware" python classes for
 ## 📚 Documentation
 
 For comprehensive documentation including parameter catalogs, user guides, and API reference, see:
-- **[Full Documentation](docs/)** - Complete guide with examples (ReadTheDocs)
-- **[Parameter Guide](docs/parameter_guide.rst)** - Comprehensive catalog of all parameters organized by module and family relationships
-- **[Quick Reference](DOCUMENTATION.md)** - Quick reference and core concepts
+- **[Full Documentation](https://geo-parameters.readthedocs.io/)** - Complete guide with examples and API reference
+- **[Parameter Reference](https://geo-parameters.readthedocs.io/reference/modules.html)** - Comprehensive catalog of all parameters organized by module
 
 # Quick Installation
 
