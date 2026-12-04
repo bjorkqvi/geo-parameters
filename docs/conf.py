@@ -2,6 +2,7 @@
 
 import os
 import sys
+from importlib.metadata import version as get_version
 
 # Add the project root to the path
 sys.path.insert(0, os.path.abspath('..'))
@@ -10,7 +11,7 @@ sys.path.insert(0, os.path.abspath('..'))
 project = 'geo-parameters'
 copyright = '2024, Jan-Victor Björkqvist'
 author = 'Jan-Victor Björkqvist'
-release = '0.12.6'
+release = get_version('geo-parameters')
 
 # General configuration
 extensions = [
