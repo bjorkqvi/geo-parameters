@@ -175,3 +175,92 @@ class Wm(WaveParameter):
     _standard_name = "sea_surface_angular_wave_mean_frequency"
     _unit = 'rad/s'
     _cf = False
+
+
+class WpSwell(WaveParameter):
+    """Peak angular swell wave frequency parameter.
+    
+    Represents the angular frequency (in radians per second) of swell waves 
+    with maximum variance spectral density.
+    """
+    name = "wp_swell"
+    _long_name = "peak angular wave frequency of swell"
+    _standard_name = "sea_surface_swell_wave_angular_frequency_at_variance_spectral_density_maximum"
+    _unit = 'rad/s'
+    _cf = False
+
+
+class WpSwell1(WaveParameter):
+    """Peak angular primary swell wave frequency parameter.
+    
+    Represents the angular frequency (in radians per second) of primary swell waves 
+    with maximum variance spectral density.
+    """
+    name = "wp_swell1"
+    _long_name = "peak angular wave frequency of primary swell"
+    _standard_name = "sea_surface_primary_swell_wave_angular_frequency_at_variance_spectral_density_maximum"
+    _unit = 'rad/s'
+    _cf = False
+
+
+class WpSwell2(WaveParameter):
+    """Peak angular secondary swell wave frequency parameter.
+    
+    Represents the angular frequency (in radians per second) of secondary swell waves 
+    with maximum variance spectral density.
+    """
+    name = "wp_swell2"
+    _long_name = "peak angular wave frequency of secondary swell"
+    _standard_name = "sea_surface_secondary_swell_wave_angular_frequency_at_variance_spectral_density_maximum"
+    _unit = 'rad/s'
+    _cf = False
+
+
+class WpSwell3(WaveParameter):
+    """Peak angular tertiary swell wave frequency parameter.
+    
+    Represents the angular frequency (in radians per second) of tertiary swell waves 
+    with maximum variance spectral density.
+    """
+    name = "wp_swell3"
+    _long_name = "peak angular wave frequency of tertiary swell"
+    _standard_name = "sea_surface_tertiary_swell_wave_angular_frequency_at_variance_spectral_density_maximum"
+    _unit = 'rad/s'
+    _cf = False
+
+
+class WpSea(WaveParameter):
+    """Peak angular wind sea wave frequency parameter.
+    
+    Represents the angular frequency (in radians per second) of wind-generated waves 
+    with maximum variance spectral density.
+    """
+    name = "wp_sea"
+    _long_name = "peak angular wave frequency of wind sea"
+    _standard_name = "sea_surface_wind_wave_angular_frequency_at_variance_spectral_density_maximum"
+    _unit = 'rad/s'
+    _cf = False
+
+
+class WmSwell(WaveParameter):
+    """Mean angular swell wave frequency parameter.
+    
+    Represents the mean angular frequency (in radians per second) of swell waves.
+    """
+    name = "wm_swell"
+    _long_name = "mean angular wave frequency of swell"
+    _standard_name = "sea_surface_swell_wave_mean_angular_frequency"
+    _unit = 'rad/s'
+    _cf = False
+
+
+class WmSea(WaveParameter):
+    """Mean angular wind sea wave frequency parameter.
+    
+    Represents the mean angular frequency (in radians per second) of wind-generated waves.
+    """
+    name = "wm_sea"
+    _long_name = "mean angular wave frequency of wind sea"
+    _standard_name = "sea_surface_wind_wave_mean_angular_frequency"
+    _unit = 'rad/s'
+    _cf = False
