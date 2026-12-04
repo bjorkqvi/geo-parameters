@@ -73,15 +73,14 @@ RELATIONSHIPS = [
     {"direction": "DirpSea", "opposite_direction": "DirpSeaTo"},
     {"direction": "Dirs", "opposite_direction": "DirsTo"},
     {"period": "Tp", "frequency": "Fp", "angular_frequency": "Wp"},
-    {"period": "TpSwell", "frequency": "FpSwell"},
-    {"period": "TpSwell1", "frequency": "FpSwell1"},
-    {"period": "TpSwell2", "frequency": "FpSwell2"},
-    {"period": "TpSwell3", "frequency": "FpSwell3"},
+    {"period": "TpSwell", "frequency": "FpSwell", "angular_frequency": "WpSwell"},
+    {"period": "TpSwell1", "frequency": "FpSwell1", "angular_frequency": "WpSwell1"},
+    {"period": "TpSwell2", "frequency": "FpSwell2", "angular_frequency": "WpSwell2"},
+    {"period": "TpSwell3", "frequency": "FpSwell3", "angular_frequency": "WpSwell3"},
+    {"period": "TpSea", "frequency": "FpSea", "angular_frequency": "WpSea"},
     {"period": "Tm01", "frequency": "Fm", "angular_frequency": "Wm"},
-    {"period": "TmSwell", "frequency": "FmSwell"},
-    {"period": "TmSwell1", "frequency": "FmSwell1"},
-    {"period": "TmSwell2", "frequency": "FmSwell2"},
-    {"period": "TmSwell3", "frequency": "FmSwell3"},
+    {"period": "Tm01Swell", "frequency": "FmSwell", "angular_frequency": "WmSwell"},
+    {"period": "Tm01Sea", "frequency": "FmSea", "angular_frequency": "WmSea"},
 ]
 
 
@@ -93,8 +92,9 @@ def _verify_param_type(param_type: str) -> None:
 
 def _get_family_dict(cls) -> dict:
     """Gets a family dictionary of parameters as strings"""
+    cls_name = cls.__name__ if isinstance(cls, type) else type(cls).__name__
     for rel_dict in RELATIONSHIPS:
-        if type(cls()).__name__ in rel_dict.values():
+        if cls_name in rel_dict.values():
             return rel_dict
 
     return {}

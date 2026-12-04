@@ -5,6 +5,12 @@ Metadata of geophysical (especially wave) parameters. The main idea is to repres
 
 These parameter classes form the basis for generating "aware" python classes for actual geophysical data using the geo-skeletons package: https://github.com/bjorkqvi/skeletons
 
+## 📚 Documentation
+
+For comprehensive documentation including parameter catalogs, user guides, and API reference, see:
+- **[Full Documentation](https://geo-parameters.readthedocs.io/)** - Complete guide with examples and API reference
+- **[Parameter Reference](https://geo-parameters.readthedocs.io/reference/modules.html)** - Comprehensive catalog of all parameters organized by module
+
 # Quick Installation
 
 To get started with geo-parameters, you can install it with pip or conda:

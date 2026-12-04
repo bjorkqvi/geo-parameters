@@ -1,0 +1,9 @@
+# Sphinx and theme
+Sphinx>=4.0.0
+pydata_sphinx_theme>=0.13.0
+
+# Sphinx extensions
+sphinxcontrib-napoleon>=0.7
+
+# Optional but recommended
+sphinx-autobuild>=2021.3.14

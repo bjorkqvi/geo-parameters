@@ -1,0 +1,16 @@
+# Documentation build requirements for ReadTheDocs
+# These packages are needed to build the Sphinx documentation
+
+# Core Sphinx
+sphinx>=6.0,<8
+sphinx-rtd-theme>=1.2.0
+
+# Sphinx extensions
+sphinx-autodoc-typehints>=1.19.0
+sphinx-copybutton>=0.5.0
+
+# Theme
+pydata-sphinx-theme>=0.13.0
+
+# Optional extensions for content
+myst-parser>=0.18.0
