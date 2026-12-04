@@ -33,22 +33,16 @@ Then use it in your code:
 
    # Access parameters
    param = gp.wave.Hs
-   print(param.standard_name())  # 'sea_surface_wave_significant_height'
+   print(param.standard_name())
 
    # Find related parameters
    param = gp.wind.Wind
    family = param.my_family()
-   print(family)  # {'x': <class 'geo_parameters.wind.XWind'>, 
-                     'y': <class 'geo_parameters.wind.YWind'>, 
-                     'east': <class 'geo_parameters.wind.EastWind'>, 
-                     'north': <class 'geo_parameters.wind.NorthWind'>, 
-                     'magnitude': <class 'geo_parameters.wind.Wind'>, 
-                     'direction': <class 'geo_parameters.wind.WindDir'>, 
-                     'opposite_direction': <class 'geo_parameters.wind.WindDirTo'>}
-
-   print(param.my_family('x')) # <class 'geo_parameters.wind.XWind'>
-   print(param.my_family('x').my_twin()) # <class 'geo_parameters.wind.YWind'>
-   print(param.my_family('x').my_twin().rot()) # <class 'geo_parameters.wind.NorthWind'>
+   
+   # Navigate between family members
+   x_component = param.my_family('x')
+   y_component = x_component.my_twin()
+   north_component = y_component.rot()
 
 
 
