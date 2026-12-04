@@ -566,6 +566,13 @@ FmSea
 
 **Units:** Hz
 
+**Role in Family:** frequency
+
+**Family Members:**
+
+- :ref:`Tm01Sea` (period)
+- :ref:`WmSea` (angular_frequency)
+
 .. _FmSwell:
 
 FmSwell
@@ -578,6 +585,13 @@ FmSwell
 **Default Short Name:** ``fm_swell``
 
 **Units:** Hz
+
+**Role in Family:** frequency
+
+**Family Members:**
+
+- :ref:`Tm01Swell` (period)
+- :ref:`WmSwell` (angular_frequency)
 
 .. _FmSwell1:
 
@@ -651,6 +665,13 @@ FpSea
 
 **Units:** Hz
 
+**Role in Family:** frequency
+
+**Family Members:**
+
+- :ref:`TpSea` (period)
+- :ref:`WpSea` (angular_frequency)
+
 .. _FpSwell:
 
 FpSwell
@@ -669,6 +690,7 @@ FpSwell
 **Family Members:**
 
 - :ref:`TpSwell` (period)
+- :ref:`WpSwell` (angular_frequency)
 
 .. _FpSwell1:
 
@@ -688,6 +710,7 @@ FpSwell1
 **Family Members:**
 
 - :ref:`TpSwell1` (period)
+- :ref:`WpSwell1` (angular_frequency)
 
 .. _FpSwell2:
 
@@ -707,6 +730,7 @@ FpSwell2
 **Family Members:**
 
 - :ref:`TpSwell2` (period)
+- :ref:`WpSwell2` (angular_frequency)
 
 .. _FpSwell3:
 
@@ -726,6 +750,7 @@ FpSwell3
 **Family Members:**
 
 - :ref:`TpSwell3` (period)
+- :ref:`WpSwell3` (angular_frequency)
 
 .. _Freq:
 
@@ -1329,6 +1354,13 @@ Tm01Sea
 
 **Units:** s
 
+**Role in Family:** period
+
+**Family Members:**
+
+- :ref:`FmSea` (frequency)
+- :ref:`WmSea` (angular_frequency)
+
 .. _Tm01Swell:
 
 Tm01Swell
@@ -1341,6 +1373,13 @@ Tm01Swell
 **Default Short Name:** ``tm01_swell``
 
 **Units:** s
+
+**Role in Family:** period
+
+**Family Members:**
+
+- :ref:`FmSwell` (frequency)
+- :ref:`WmSwell` (angular_frequency)
 
 .. _Tm02:
 
@@ -1447,6 +1486,13 @@ TpSea
 
 **Units:** s
 
+**Role in Family:** period
+
+**Family Members:**
+
+- :ref:`FpSea` (frequency)
+- :ref:`WpSea` (angular_frequency)
+
 .. _TpSwell:
 
 TpSwell
@@ -1465,6 +1511,7 @@ TpSwell
 **Family Members:**
 
 - :ref:`FpSwell` (frequency)
+- :ref:`WpSwell` (angular_frequency)
 
 .. _TpSwell1:
 
@@ -1484,6 +1531,7 @@ TpSwell1
 **Family Members:**
 
 - :ref:`FpSwell1` (frequency)
+- :ref:`WpSwell1` (angular_frequency)
 
 .. _TpSwell2:
 
@@ -1503,6 +1551,7 @@ TpSwell2
 **Family Members:**
 
 - :ref:`FpSwell2` (frequency)
+- :ref:`WpSwell2` (angular_frequency)
 
 .. _TpSwell3:
 
@@ -1522,6 +1571,7 @@ TpSwell3
 **Family Members:**
 
 - :ref:`FpSwell3` (frequency)
+- :ref:`WpSwell3` (angular_frequency)
 
 .. _Tz:
 
